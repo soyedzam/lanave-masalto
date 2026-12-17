@@ -208,6 +208,18 @@
     </section>
 
     <!-- ============ LA TRAVESÍA (el scroll la construye) ============ -->
+    <!-- ============ AQUÍ NOS VEMOS ============ -->
+    <section class="band band-dark band-casa" id="aqui" aria-labelledby="aqui-heading">
+      <div class="wrap wrap-narrow reveal">
+        <p class="label casa-label"><span class="vivo-dot" aria-hidden="true"></span> Cada domingo</p>
+        <h2 id="aqui-heading" class="title-xl casa-titulo">Aquí nos vemos.</h2>
+        <p class="casa-horas" data-casa="horas" aria-label="Dos reuniones cada domingo"></p>
+        <p class="casa-donde"><strong data-casa="lugar"></strong><br><span data-casa="direccion"></span></p>
+        <a class="btn-ghost casa-ir" data-casa="maps" href="#ubicacion" target="_blank" rel="noopener">Cómo llegar</a>
+        <p class="casa-nota">Todavía la estamos levantando. Y ya es nuestra casa.</p>
+      </div>
+    </section>
+
     <section class="travesia" id="travesia" aria-labelledby="travesia-heading">
       <h2 id="travesia-heading" class="sr-solo">La travesía: así se levanta La Nave</h2>
       <div class="t-pin">
@@ -842,8 +854,8 @@
             <span class="ubi-estrellas" aria-hidden="true">★★★★★</span>
             <strong>5.0</strong> · 49 reseñas en Google
           </p>
-          <p class="body-md">Comunidad Más Alto · Iglesia cristiana<br>Calle 10 entre 1 y 1A, Montecarlo, Vista Alegre Nte, 97130 Mérida, Yuc.</p>
-          <a class="btn-ghost" href="https://www.google.com/maps/place/Comunidad+M%C3%A1s+Alto/@21.027521,-89.5768332,17z" target="_blank" rel="noopener">Ver en Google Maps ↗</a>
+          <p class="body-md"><span data-casa="lugar">Comunidad Más Alto</span> · Iglesia cristiana<br><span data-casa="direccion">Calle 10 entre 1 y 1A, Montecarlo, Vista Alegre Nte, 97130 Mérida, Yuc.</span></p>
+          <a class="btn-ghost" data-casa="maps" href="https://www.google.com/maps/place/Comunidad+M%C3%A1s+Alto/@21.027521,-89.5768332,17z" target="_blank" rel="noopener">Ver en Google Maps ↗</a>
         </div>
         <div class="ubi-mapa">
           <iframe title="Ubicación de Comunidad Más Alto en Google Maps" src="https://www.google.com/maps?q=Comunidad+M%C3%A1s+Alto+M%C3%A9rida&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>

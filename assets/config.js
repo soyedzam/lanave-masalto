@@ -13,6 +13,17 @@ window.LANAVE = {
   // 12 filas de 18 + puerta 5+5).
   meta: 250,
 
+  // — La casa: dónde y cuándo nos reunimos —
+  // Lo lee la sala de llegada del hero Y la sección Ubicación: una sola fuente.
+  // [VALIDAR] la dirección es la de Comunidad Más Alto; confirmar que La Nave está
+  // en ese mismo predio antes del primer domingo.
+  casa: {
+    domingos: ["10:00", "12:00"],
+    lugar: "Comunidad Más Alto",
+    direccion: "Calle 10 entre 1 y 1A, Montecarlo, Vista Alegre Nte, 97130 Mérida, Yuc.",
+    maps: "https://www.google.com/maps/place/Comunidad+M%C3%A1s+Alto/@21.027521,-89.5768332,17z"
+  },
+
   // — La foto de la carpa, cuando exista —
   // VACÍO = el velo de la línea de tiempo sigue puesto («aún no se revela»).
   // Al poner aquí el nombre de un archivo de assets/, el velo CAE solo: ese hito

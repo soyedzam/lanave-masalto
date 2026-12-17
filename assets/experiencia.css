@@ -1832,3 +1832,54 @@ html.lb-lock { overflow: hidden; }
   text-transform: uppercase;
   color: var(--bronce);
 }
+
+/* ---------- la casa · sala de llegada · 16·dic·2026 ----------
+   Es lo primero que necesita quien ya pertenece: cuándo y dónde. Va después del
+   latido a propósito: primero el corazón, luego la puerta. */
+.band-casa { text-align: center; }
+.casa-label { display: inline-flex; align-items: center; gap: 0.55rem; }
+.casa-titulo { margin-top: 0.9rem; }
+.casa-horas {
+  margin-top: clamp(1.6rem, 1rem + 1.6vw, 2.6rem);
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: clamp(0.9rem, 0.5rem + 1.6vw, 2.2rem);
+  font-family: var(--font-display);
+  font-weight: 600;
+  line-height: 1;
+}
+.casa-hora {
+  font-size: clamp(3rem, 1.4rem + 7vw, 7rem);
+  letter-spacing: 0.01em;
+  color: var(--hueso);
+  font-variant-numeric: tabular-nums;
+}
+.casa-sep { font-size: clamp(1.4rem, 0.8rem + 2vw, 2.6rem); color: var(--naranja); }
+.casa-donde {
+  margin-top: clamp(1.4rem, 1rem + 1vw, 2rem);
+  font-size: clamp(0.95rem, 0.8rem + 0.4vw, 1.12rem);
+  line-height: 1.65;
+  color: color-mix(in srgb, var(--hueso) 76%, transparent);
+}
+.casa-donde strong { color: var(--hueso); font-weight: 600; }
+/* el fantasma vive en banda clara: sobre carbón hay que devolverle el contraste */
+.casa-ir {
+  margin-top: clamp(1.5rem, 1rem + 1.2vw, 2.2rem);
+  color: var(--hueso);
+  border-color: color-mix(in srgb, var(--hueso) 34%, transparent);
+}
+.casa-ir:hover,
+.casa-ir:focus-visible {
+  color: var(--naranja);
+  border-color: var(--naranja);
+  background: rgba(242, 145, 0, 0.08);
+}
+.casa-nota {
+  margin-top: clamp(2.2rem, 1.4rem + 2.4vw, 3.6rem);
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: clamp(1.15rem, 0.9rem + 1vw, 1.8rem);
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--bronce) 88%, var(--hueso));
+}

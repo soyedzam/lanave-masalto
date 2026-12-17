@@ -127,6 +127,29 @@ export function iniciarContadores() {
   });
 }
 
+/* — La casa: dónde y cuándo nos reunimos. El HTML no escribe la dirección ni los
+     horarios: los pinta config.casa, para que la sala de llegada y la sección de
+     Ubicación no puedan decir cosas distintas. — */
+function pintaCasa() {
+  const c = (window.LANAVE || {}).casa;
+  const destinos = document.querySelectorAll("[data-casa]");
+  if (!c) { destinos.forEach((el) => { el.hidden = true; }); return; }
+  destinos.forEach((el) => {
+    const q = el.getAttribute("data-casa");
+    if (q === "horas" && Array.isArray(c.domingos)) {
+      el.textContent = "";
+      c.domingos.forEach((h, i) => {
+        if (i) { const sep = document.createElement("span"); sep.className = "casa-sep"; sep.setAttribute("aria-hidden", "true"); sep.textContent = "·"; el.appendChild(sep); }
+        const t = document.createElement("span"); t.className = "casa-hora"; t.textContent = h; el.appendChild(t);
+      });
+    } else if (q === "maps") {
+      if (c.maps) el.href = c.maps; else el.hidden = true;
+    } else if (c[q]) {
+      el.textContent = c[q];
+    } else { el.hidden = true; }
+  });
+}
+
 /* — El estreno: la fecha en que la comunidad entra a La Nave.
      Los destinos arrancan ocultos en el HTML y sólo aparecen si config.estreno tiene fecha.
      Así el HTML nunca afirma un día: si el estreno cambia o se borra, no queda nada viejo. — */
@@ -186,6 +209,7 @@ export function iniciarChips() {
     }
     if (heroFill) heroFill.style.width = e.pct + "%";
     pintaEstreno(e);
+    pintaCasa();
   }
 
   pinta();
