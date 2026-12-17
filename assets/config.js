@@ -15,10 +15,15 @@ window.LANAVE = {
 
   // — La casa: dónde y cuándo nos reunimos —
   // Lo lee la sala de llegada del hero Y la sección Ubicación: una sola fuente.
-  // [VALIDAR] la dirección es la de Comunidad Más Alto; confirmar que La Nave está
-  // en ese mismo predio antes del primer domingo.
+  // La dirección es la de Comunidad Más Alto y La Nave está en ese mismo predio
+  // (confirmado por Ed, 16·dic·2026).
   casa: {
+    // El ritmo normal, el de todos los domingos después del estreno.
     domingos: ["10:00", "12:00"],
+    // El día del estreno es distinto: UNA sola reunión. Mientras no llegue esa fecha
+    // (y ese mismo día), la sala de llegada muestra ESTE horario, no el de arriba.
+    // Vacío = el estreno no cambia el horario.
+    horarioEstreno: { horas: ["18:00"], nota: "Una sola reunión: la presentación de La Nave." },
     lugar: "Comunidad Más Alto",
     direccion: "Calle 10 entre 1 y 1A, Montecarlo, Vista Alegre Nte, 97130 Mérida, Yuc.",
     maps: "https://www.google.com/maps/place/Comunidad+M%C3%A1s+Alto/@21.027521,-89.5768332,17z"

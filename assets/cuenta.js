@@ -134,11 +134,24 @@ function pintaCasa() {
   const c = (window.LANAVE || {}).casa;
   const destinos = document.querySelectorAll("[data-casa]");
   if (!c) { destinos.forEach((el) => { el.hidden = true; }); return; }
+  /* Hasta el día del estreno manda su horario propio; después, el de cada domingo. */
+  const e = estado();
+  const esp = c.horarioEstreno;
+  const especial = Boolean(e.hayEstreno && !e.estrenoPasado && esp && Array.isArray(esp.horas) && esp.horas.length);
+  const horas = especial ? esp.horas : c.domingos;
   destinos.forEach((el) => {
     const q = el.getAttribute("data-casa");
-    if (q === "horas" && Array.isArray(c.domingos)) {
+    if (q === "cuando") {
+      el.textContent = especial ? (e.estrenoHoy ? "Hoy" : e.estrenoCuando) : "Cada domingo";
+      el.hidden = false; return;
+    }
+    if (q === "nota-horario") {
+      if (especial && esp.nota) { el.textContent = esp.nota; el.hidden = false; } else { el.hidden = true; }
+      return;
+    }
+    if (q === "horas" && Array.isArray(horas)) {
       el.textContent = "";
-      c.domingos.forEach((h, i) => {
+      horas.forEach((h, i) => {
         if (i) { const sep = document.createElement("span"); sep.className = "casa-sep"; sep.setAttribute("aria-hidden", "true"); sep.textContent = "·"; el.appendChild(sep); }
         const t = document.createElement("span"); t.className = "casa-hora"; t.textContent = h; el.appendChild(t);
       });
