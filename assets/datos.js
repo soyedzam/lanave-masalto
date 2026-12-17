@@ -42,10 +42,11 @@ function derivar(cfg) {
      La fecha vive SOLO en config.js; ningún HTML la escribe, para que no envejezca ahí. */
   const hayEstreno = Boolean(String(cfg.estreno || "").trim());
   const DIAS_SEM = ["domingo", "lunes", "martes", "miércoles", "jueves", "viernes", "sábado"];
-  let estrenoHoy = false, estrenoDia = "", estrenoNum = 0;
+  let estrenoHoy = false, estrenoPasado = false, estrenoDia = "", estrenoNum = 0;
   if (hayEstreno) {
     const f = fechaLocal(cfg.estreno);
-    estrenoHoy = f <= hoyLocal();
+    estrenoHoy = f.getTime() === hoyLocal().getTime();
+    estrenoPasado = f < hoyLocal();
     estrenoDia = DIAS_SEM[f.getDay()];
     estrenoNum = f.getDate();
   }
@@ -62,6 +63,7 @@ function derivar(cfg) {
     hayCierre,
     hayEstreno,
     estrenoHoy,
+    estrenoPasado,
     estrenoCuando: hayEstreno ? (estrenoHoy ? "Hoy" : "El " + estrenoDia + " " + estrenoNum) : "",
     fechaCorte: cfg.fechaCorte,
     cierre: cfg.cierre,

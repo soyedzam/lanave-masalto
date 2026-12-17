@@ -134,16 +134,16 @@ function pintaEstreno(e) {
   const chip = document.getElementById("js-chip-estreno");
   if (chip) {
     if (e.hayEstreno) {
-      chip.textContent = e.estrenoHoy ? "Hoy entramos a La Nave" : e.estrenoCuando + " entramos";
+      chip.textContent = e.estrenoPasado ? "Nos reunimos aquí cada domingo"
+        : (e.estrenoHoy ? "Hoy entramos a La Nave" : e.estrenoCuando + " entramos");
       chip.hidden = false;
     } else { chip.hidden = true; }
   }
   document.querySelectorAll("[data-estreno]").forEach((el) => {
     if (!e.hayEstreno) { el.hidden = true; return; }
+    if (e.estrenoPasado) { el.textContent = "Ya nos reunimos aquí cada domingo."; el.hidden = false; return; }
     const molde = el.getAttribute("data-estreno") || "{cuando} entramos a La Nave.";
-    el.textContent = molde
-      .replace("{cuando}", e.estrenoCuando)
-      .replace("{entramos}", e.estrenoHoy ? "entramos" : "entramos");
+    el.textContent = molde.replace("{cuando}", e.estrenoCuando);
     el.hidden = false;
   });
   /* El velo cae solo: si config.carpa trae un archivo, el hito deja de ser una carpa
@@ -163,7 +163,7 @@ function pintaEstreno(e) {
   }
 
   const sello = document.querySelector("[data-estreno-sello]");
-  if (sello && e.hayEstreno) sello.textContent = e.estrenoHoy ? "Hoy se revela" : e.estrenoCuando + " se revela";
+  if (sello && e.hayEstreno && !e.estrenoPasado) sello.textContent = e.estrenoHoy ? "Hoy se revela" : e.estrenoCuando + " se revela";
 }
 
 /* — Chips del hero — */

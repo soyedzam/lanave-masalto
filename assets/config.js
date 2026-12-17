@@ -23,7 +23,7 @@ window.LANAVE = {
   // — Estreno de La Nave (el día que la comunidad entra) —
   // VACÍO = no se anuncia nada. Con fecha "AAAA-MM-DD", la pantalla del culto
   // dice "El <día> <n> entramos a La Nave" y, ese mismo día, "Hoy entramos".
-  estreno: "2026-11-22",   // confirmado por Ed: lo dijo el pastor en el culto del 15·nov
+  estreno: "2026-12-20",   // presentacion y primer domingo en La Nave (Ed, 16·dic). Antes decia 2026-11-22
 
   // — Cierre de la causa —
   // VACÍO = la causa sigue abierta y NO se muestra plazo en ningún lado
